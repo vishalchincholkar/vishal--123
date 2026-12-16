@@ -4,49 +4,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-    <link rel="stylesheet" href="style.css">
+    <title>I Love You</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #2b0a16 0%, #0d0206 100%);
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        /* Floating background particles */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 77, 109, 0.4);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Card Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 105, 135, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Beating Heart */
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            animation: heartbeat 1.3s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(255, 42, 85, 0.8));
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 52px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+        }
+
+        .heart::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* Glowing Text */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            font-weight: normal;
+            color: #ffccd5;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 40px #c9184a;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #ffb3c1;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            transition: opacity 0.4s ease;
+        }
+    </style>
 </head>
 <body>
 
-    <main class="calculator">
+    <div class="bg-hearts" id="bg-hearts"></div>
 
-        <div class="brand">CALCULATOR</div>
+    <div class="container">
+        <div class="heart" id="main-heart" title="Click me!"></div>
+        <h1>I Love You</h1>
+        <p id="subtitle">Forever & Always</p>
+    </div>
 
-        <div class="display">
-            <div id="expression"></div>
-            <div id="result">0</div>
-        </div>
+    <script>
+        // Generate floating background hearts
+        const bgContainer = document.getElementById('bg-hearts');
+        const heartSymbols = ['❤️', '💖', '💕', '✨'];
 
-        <div class="buttons">
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            
+            bgContainer.appendChild(heart);
 
-            <button class="action" data-action="clear">AC</button>
-            <button class="action" data-action="delete">DEL</button>
-            <button class="action" data-value="%">%</button>
-            <button class="operator" data-value="/">÷</button>
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
 
-            <button data-value="7">7</button>
-            <button data-value="8">8</button>
-            <button data-value="9">9</button>
-            <button class="operator" data-value="*">×</button>
+        setInterval(createFloatingHeart, 400);
 
-            <button data-value="4">4</button>
-            <button data-value="5">5</button>
-            <button data-value="6">6</button>
-            <button class="operator" data-value="-">−</button>
+        // Interactive message change on heart click
+        const mainHeart = document.getElementById('main-heart');
+        const subtitle = document.getElementById('subtitle');
+        const messages = [
+            "Forever & Always",
+            "You mean the world to me",
+            "Every moment with you is magic",
+            "My heart beats for you"
+        ];
+        let msgIndex = 0;
 
-            <button data-value="1">1</button>
-            <button data-value="2">2</button>
-            <button data-value="3">3</button>
-            <button class="operator" data-value="+">+</button>
-
-            <button class="zero" data-value="0">0</button>
-            <button data-value=".">.</button>
-            <button class="equal" data-action="calculate">=</button>
-
-        </div>
-
-    </main>
-    <script src="index.js" defer></script>
+        mainHeart.addEventListener('click', () => {
+            msgIndex = (msgIndex + 1) % messages.length;
+            subtitle.style.opacity = 0;
+            setTimeout(() => {
+                subtitle.innerText = messages[msgIndex];
+                subtitle.style.opacity = 0.9;
+            }, 200);
+        });
+    </script>
 </body>
 </html>
